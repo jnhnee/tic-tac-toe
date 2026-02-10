@@ -1,12 +1,8 @@
-const Gameboard = (function() {
-    const board = ["", "", "", "", "", "", "", "", ""];
+const Gameboard = (() => {
+    let board = ["", "", "", "", "", "", "", "", ""];
 
-    return {board};
+    const getBoard = () => board;
+
+
+    return {getBoard};
 })();
-
-const Player = (name, marker) => {
-    return {name, marker};
-};
-
-const player1 = Player("Player1", "X");
-const player2 = Player("Player2", "O");
