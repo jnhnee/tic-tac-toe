@@ -1,3 +1,4 @@
+// module, keeps board private
 const Gameboard = (() => {
     let board = ["", "", "", "", "", "", "", "", ""];
 
@@ -16,3 +17,8 @@ const Gameboard = (() => {
 
     return {getBoard, setMarker, reset};
 })();
+
+// player factory
+const Player = (name, marker) => {
+    return {name, marker};
+};
