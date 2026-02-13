@@ -1,4 +1,4 @@
-const Gameboard (() => {
+const Gameboard = (() => {
   let board = ["", "", "", "", "", "", "", "", ""];
 
   const placeMark = (index, mark) => {
@@ -10,6 +10,10 @@ const Gameboard (() => {
   };
 
   const getBoard = () => board;
-  const reset = () => { board = ["", "", "", "", "", "", "", "", ""]; };
+  const reset = () => {board = ["", "", "", "", "", "", "", "", ""];};
 
 })();
+
+const Player = (name, mark) => {
+  return {name, mark};
+};
