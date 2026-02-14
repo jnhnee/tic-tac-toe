@@ -12,8 +12,16 @@ const Gameboard = (() => {
   const getBoard = () => board;
   const reset = () => {board = ["", "", "", "", "", "", "", "", ""];};
 
+  return { placeMark, getBoard, reset};
 })();
 
 const Player = (name, mark) => {
   return {name, mark};
 };
+
+const GameController = (() => {
+  const player1 = Player("Player 1", "X");
+  const player2 = Player("Player 2", "O");
+
+  let currentPlayer = player1;
+})();
