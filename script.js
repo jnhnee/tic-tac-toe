@@ -20,8 +20,18 @@ const Player = (name, mark) => {
 };
 
 const GameController = (() => {
-  const player1 = Player("Player 1", "X");
-  const player2 = Player("Player 2", "O");
+  const players = [
+    Player("Player 1", "X"),
+    Player("Player 2", "O")
+  ];
 
-  let currentPlayer = player1;
+  let currentPlayerIndex = 0;
+  let gameOver = false;
+
+  const getCurrentPlayer = () => players[currentPlayerIndex];
+
+  const switchPlayer = () => {
+    currentPlayerIndex = currentPlayerIndex === 0 ? 1 : 0;
+  };
+  
 })();
