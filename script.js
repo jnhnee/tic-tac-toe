@@ -33,5 +33,28 @@ const GameController = (() => {
   const switchPlayer = () => {
     currentPlayerIndex = currentPlayerIndex === 0 ? 1 : 0;
   };
+
+  const checkWin = () => {
+    const board = Gameboard.getBoard();
+    const mark = getCurrentPlayer().mark;
+
+    const winningCombos = [
+      [0,1,2], [3,4,5], [6,7,8],
+      [0,3,6], [1,4,7], [2,5,8],
+      [0,4,8], [2,4,6]
+    ];
+
+    for (let combo of winningCombos) {
+      if (
+        board[combo[0]] === mark &&
+        board[combo[1]] === mark &&
+        board[combo[2]] === mark
+      ) {
+        return true;
+      }
+    }
+
+    return false;
+  };
   
 })();
