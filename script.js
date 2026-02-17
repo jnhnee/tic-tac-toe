@@ -21,40 +21,57 @@ const Player = (name, mark) => {
 
 const GameController = (() => {
   const players = [
-    Player("Player 1", "X"),
-    Player("Player 2", "O")
+    { name: "Player 1", mark: "X" },
+    { name: "Player 2", mark: "O" }
   ];
 
-  let currentPlayerIndex = 0;
+  let currentPlayer = 0;
   let gameOver = false;
 
-  const getCurrentPlayer = () => players[currentPlayerIndex];
+  const playRound = (index) => {
+    if (gameOver) return;
 
-  const switchPlayer = () => {
-    currentPlayerIndex = currentPlayerIndex === 0 ? 1 : 0;
-  };
-
-  const checkWin = () => {
     const board = Gameboard.getBoard();
-    const mark = getCurrentPlayer().mark;
+    const player = players[currentPlayer];
 
-    const winningCombos = [
+    if (board[index] !== "") return;
+
+    Gameboard.placeMark(index, player.mark);
+
+    const wins = [
       [0,1,2], [3,4,5], [6,7,8],
       [0,3,6], [1,4,7], [2,5,8],
       [0,4,8], [2,4,6]
     ];
 
-    for (let combo of winningCombos) {
+    for (let combo of wins) {
       if (
-        board[combo[0]] === mark &&
-        board[combo[1]] === mark &&
-        board[combo[2]] === mark
+        board[combo[0]] === player.mark &&
+        board[combo[1]] === player.mark &&
+        board[combo[2]] === player.mark
       ) {
-        return true;
+        DisplayController.setStatus(player.name + " wins!");
+        gameOver = true;
+        return;
       }
     }
 
-    return false;
+    if (!board.includes("")) {
+      DisplayController.setStatus("It's a tie!");
+      gameOver = true;
+      return;
+    }
+
+    currentPlayer = currentPlayer === 0 ? 1 : 0;
+    DisplayController.setStatus(players[currentPlayer].name + "'s turn");
   };
-  
+
+  const resetGame = () => {
+    Gameboard.reset();
+    currentPlayer = 0;
+    gameOver = false;
+    DisplayController.setStatus(players[currentPlayer].name + "'s turn");
+  };
+
+  return { playRound, resetGame };
 })();
