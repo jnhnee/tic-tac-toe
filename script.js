@@ -75,3 +75,41 @@ const GameController = (() => {
 
   return { playRound, resetGame };
 })();
+
+const DisplayController = (() => {
+  const boardDiv = document.getElementById("gameboard");
+  const statusDiv = document.getElementById("status");
+  const restartBtn = document.getElementById("restart");
+
+  const render = () => {
+    boardDiv.innerHTML = "";
+    const board = Gameboard.getBoard();
+
+    board.forEach((cell, index) => {
+      const cellDiv = document.createElement("div");
+      cellDiv.classList.add("cell");
+      cellDiv.textContent = cell;
+
+      cellDiv.addEventListener("click", () => {
+        GameController.playRound(index);
+        render();
+      });
+
+      boardDiv.appendChild(cellDiv);
+    });
+  };
+
+  const setStatus = (message) => {
+    statusDiv.textContent = message;
+  };
+
+  restartBtn.addEventListener("click", () => {
+    GameController.resetGame();
+    render();
+  });
+
+  setStatus("Player 1's turn");
+  render();
+
+  return { setStatus };
+})();
